@@ -1,0 +1,79 @@
+- var b = 'block' + block.block + 'chain' + block.chain
+.well.block-card(id=b + 'well')
+  .block-title
+    span.block-index #{__('Block')} #{block.block}
+    span.block-status(id=b + 'status')
+  form.form-horizontal(onsubmit='return false;')
+    .form-group
+      label.col-sm-2.control-label(for=b + 'number') #{__('Block')}:
+      .col-sm-10
+        .input-group
+          span.input-group-addon #
+          input.form-control(id=b + 'number', type='number', value=block.block)
+    .form-group
+      label.col-sm-2.control-label(for=b + 'nonce') #{__('Nonce')}:
+      .col-sm-10
+        input.form-control(id=b + 'nonce', type='text', value=block.nonce)
+    .form-group
+      label.col-sm-2.control-label #{__('Coinbase')} (USD):
+      .col-sm-10
+        .row
+          .col-sm-4
+            .input-group
+              .input-group-addon $
+              input.form-control(id=b + 'coinbasevalue', type='text', value=block.coinbasevalue)
+              .input-group-addon.cop-addon
+                span.cop-value(id=b + 'coinbasevalue-cop') $0 COP
+          .col-sm-5
+            .input-group
+              .input-group-addon →
+              input.form-control(id=b + 'coinbaseto', type='text', value=block.coinbaseto)
+              .input-group-addon
+                span.reveal-name(title='Mostrar nombre real', data-real=block.coinbaseto) 👁
+    .form-group
+      label.col-sm-2.control-label #{__('Tx')}:
+      .col-sm-10
+        .tx-count(id=b + 'txcount') Transacciones: #{block.txs.length} / 16
+        each tx, x in block.txs
+          .input-group.tx-row
+            .input-group-addon $
+            input.form-control.tx-value(id=b + 'tx' + x + 'value', type='text', value=tx.value)
+            .input-group-addon.cop-addon
+              span.cop-value(id=b + 'tx' + x + 'value-cop') $0 COP
+            .input-group-addon #{__('De')}:
+            input.form-control(id=b + 'tx' + x + 'from', type='text', value=tx.from)
+            .input-group-addon
+              span.reveal-name(title='Mostrar nombre real', data-real=tx.from) 👁
+            .input-group-addon →
+            input.form-control(id=b + 'tx' + x + 'to', type='text', value=tx.to)
+            .input-group-addon
+              span.reveal-name(title='Mostrar nombre real', data-real=tx.to) 👁
+            .input-group-addon #{__('Sig')}:
+            input.form-control.tx-sig(id=b + 'tx' + x + 'signature', type='text', readonly)
+            .input-group-addon
+              span.sig-check.text-muted(id=b + 'tx' + x + 'sigcheck') …
+    .form-group
+      label.col-sm-2.control-label(for=b + 'previous') #{__('Hash Anterior')}:
+      .col-sm-10
+        input.form-control(id=b + 'previous', type='text', value=block.previous, readonly)
+    .form-group
+      label.col-sm-2.control-label(for=b + 'pow') PoW:
+      .col-sm-10
+        input.form-control(id=b + 'pow', type='text', readonly)
+    .form-group
+      label.col-sm-2.control-label(for=b + 'merkleroot') Merkle Root:
+      .col-sm-10
+        input.form-control(id=b + 'merkleroot', type='text', readonly)
+    .form-group
+      label.col-sm-2.control-label(for=b + 'hash') #{__('Hash Actual')}:
+      .col-sm-10
+        input.form-control(id=b + 'hash', type='text', readonly)
+    .form-group
+      label.col-sm-2.control-label(for=b + 'accumulatedhash') Hash acumulado:
+      .col-sm-10
+        input.form-control(id=b + 'accumulatedhash', type='text', readonly)
+    .form-group
+      .col-sm-2
+      .col-sm-10
+        button.btn.btn-primary.ladda-button(id=b + 'mineButton', type='button', data-style='expand-right')
+          span.ladda-label #{__('Mine')}

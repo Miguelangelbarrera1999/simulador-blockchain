@@ -1,0 +1,8 @@
+extends layout
+block content
+  .container
+    h1= status || 'Error'
+    p= message
+    if error && error.stack
+      pre= error.stack
+    a(href='/') Volver al inicio

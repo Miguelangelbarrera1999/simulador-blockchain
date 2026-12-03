@@ -1,0 +1,15 @@
+{
+	"Hash": "Hash",
+	"Block": "Bloque",
+	"Coinbase": "Coinbase",
+	"Coinbase Transactions": "Transacciones Coinbase",
+	"Data": "Datos",
+	"Nonce": "Nonce",
+	"Mine": "Minar",
+	"Peer": "Peer",
+	"Tx": "Transacciones",
+	"De": "De",
+	"Sig": "Firma",
+	"Hash Anterior": "Hash anterior",
+	"Hash Actual": "Hash actual"
+}

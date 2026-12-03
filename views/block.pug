@@ -1,0 +1,110 @@
+extends layout
+
+block content
+  .container
+    h1 #{__('Block')}
+    .well#block1chain1well
+      form.form-horizontal
+
+        .form-group
+          label.col-sm-2.control-label(for='block1chain1number') #{__('Block')}:
+          .col-sm-10
+            .input-group
+              span.input-group-addon #
+              input#block1chain1number.form-control(type='number', value='1')
+
+        .form-group
+          label.col-sm-2.control-label(for='block1chain1nonce') #{__('Nonce')}:
+          .col-sm-10
+             input#block1chain1nonce.form-control(type='text', value='72608')
+
+        .form-group
+          label.col-sm-2.control-label(for='block1chain1data') #{__('Data')}:
+          .col-sm-10
+            textarea#block1chain1data.form-control(rows='10')
+
+        #state.form-group
+          label.col-sm-2.control-label(for='block1chain1hash') #{__('Hash')}:
+          .col-sm-10
+            input#block1chain1hash.form-control(type='text', disabled)
+
+        .form-group
+          label.col-sm-2.control-label PoW:
+          .col-sm-10
+            input.form-control(id='block1chain1pow', type='text', disabled)
+
+        .form-group
+          .col-sm-2
+            i.icon-spinner.icon-spin.icon-large
+          .col-sm-10
+            button#block1chain1mineButton.btn.btn-primary.ladda-button(data-style='expand-right')
+              span.ladda-label #{__('Mine')}
+
+  script.
+    $(function() {
+      $('#block1chain1number').bind('input propertychange', function() { updateHash(1, 1); });
+      $('#block1chain1nonce').bind('input propertychange', function() { updateHash(1, 1); });
+      $('#block1chain1data').bind('input propertychange', function() { updateHash(1, 1); });
+
+      mineButtonAnimation(1, 1); // vincula botón minar
+      mine(1, 1, false);         // <<< MINA automáticamente al cargar
+    });
+
+    function getText(block, chain) {
+      return $('#block'+block+'chain'+chain+'number').val() +
+            $('#block'+block+'chain'+chain+'nonce').val() +
+            $('#block'+block+'chain'+chain+'data').val();
+    }
+
+    function calculateSHA512(block, chain) {
+      return sha512(getText(block, chain));
+    }
+
+    function updateHash(block, chain) {
+      const hash = calculateSHA512(block, chain);
+      $('#block'+block+'chain'+chain+'hash').val(hash);
+      updateState(block, chain);
+    }
+
+    function updateState(block, chain) {
+      const pow = $('#block'+block+'chain'+chain+'pow').val(); // cambiamos de hash → pow
+      const pattern = '000';
+
+      if (pow && pow.startsWith(pattern)) {
+        $('#block'+block+'chain'+chain+'well').removeClass('well-error').addClass('well-success');
+      } else {
+        $('#block'+block+'chain'+chain+'well').removeClass('well-success').addClass('well-error');
+      }
+    }
+
+    function mineButtonAnimation(block, chain) {
+      $('#block'+block+'chain'+chain+'mineButton').click(function(e) {
+        e.preventDefault();
+        var l = Ladda.create(this);
+        l.start();
+        setTimeout(function() {
+            mine(block, chain, false);
+            l.stop();
+          }, 250);
+      });
+    }
+
+    function mine(block, chain, isChain) {
+      const data = $('#block'+block+'chain'+chain+'data').val();
+      const nonceField = $('#block'+block+'chain'+chain+'nonce');
+      const powField = $('#block'+block+'chain'+chain+'pow');
+      const maxNonce = 100000;
+      const pattern = '000';
+
+      for (let nonce = 0; nonce <= maxNonce; nonce++) {
+        const powInput = nonce + data;
+        const pow = md5(powInput);
+        if (pow.startsWith(pattern)) {
+          nonceField.val(nonce);
+          powField.val(pow);
+          $('#block'+block+'chain'+chain+'hash').val(calculateSHA512(block, chain));
+          updateState(block, chain);
+          break;
+        }
+      }
+    }

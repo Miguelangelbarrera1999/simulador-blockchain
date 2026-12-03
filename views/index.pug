@@ -1,0 +1,77 @@
+extends layout
+block content
+  header.hero
+    .container
+      p.eyebrow Proyecto académico · Criptología y blockchain
+      h1 Simulador #[span.accent Blockchain]
+      p.lead Un sistema de pagos con moneda local simulado de punta a punta: transacciones firmadas con RSA, bloques encadenados con SHA-512, Proof of Work, Merkle Root y consenso entre tres peers. Todo se ejecuta en tu navegador.
+      p.hero-actions
+        a.btn.btn-primary.btn-lg(href='/coinbase') Abrir el simulador
+        |  
+        a.btn.btn-ghost.btn-lg(href='/docs/informe.pdf') Leer el informe técnico
+
+  .container.section
+    h2.section-title Del pago al bloque
+    .pipeline
+      span.pipe-node Transacción
+      span.pipe-arrow →
+      span.pipe-node Firma RSA
+      span.pipe-arrow →
+      span.pipe-node Merkle Root
+      span.pipe-arrow →
+      span.pipe-node Proof of Work
+      span.pipe-arrow →
+      span.pipe-node Hash SHA-512
+      span.pipe-arrow →
+      span.pipe-node Cadena de bloques
+
+  .container.section
+    h2.section-title Qué incluye
+    .feature-grid
+      .feature-card
+        h3 Bloques encadenados
+        p Cada bloque guarda el hash SHA-512 del anterior. Cambiar un solo dato invalida todo lo que viene después.
+      .feature-card
+        h3 Proof of Work
+        p Búsqueda de un nonce cuyo MD5 comienza con tres ceros, ejecutada en el navegador.
+      .feature-card
+        h3 Merkle Root
+        p Las 16 transacciones de cada bloque se resumen en una sola raíz hash.
+      .feature-card
+        h3 Firmas RSA
+        p Cada transacción se firma con la clave de su emisor (RSA de 1024 bits) y se verifica contra esa firma guardada.
+      .feature-card
+        h3 Tres peers y consenso
+        p Tres copias de la cadena. El panel de consenso muestra en qué bloque divergen.
+      .feature-card
+        h3 Seudónimos y saldos
+        p Usuarios como user-xxxx, saldos por peer y conversión USD → COP con tasa editable.
+
+  .container.section
+    h2.section-title Pruébalo: rompe el bloque 2
+    ol.try-steps
+      li Abre el simulador y espera a que los tres peers terminen de minar.
+      li Cambia un monto en el bloque 2 del Peer B.
+      li Observa la firma en ✘, los bloques 2 a 5 del Peer B en rojo y el consenso divergiendo.
+
+  .container.section
+    h2.section-title Créditos y licencia
+    p Este proyecto es una obra derivada de 
+      a(href='https://github.com/anders94/blockchain-demo', target='_blank', rel='noopener') blockchain-demo
+      |  de 
+      a(href='http://andersbrownworth.com/', target='_blank', rel='noopener') Anders Brownworth
+      | , publicado bajo licencia MIT. Para una introducción conceptual, mira 
+      a(href='https://www.youtube.com/watch?v=_160oMzblY8', target='_blank', rel='noopener') su video original
+      | .
+    table.table.table-bordered
+      thead
+        tr
+          th Origen
+          th Componentes
+      tbody
+        tr
+          td Del proyecto original
+          td Estructura Express + Pug, páginas Hash y Bloque, concepto de bloque, nonce y hash.
+        tr
+          td Aporte propio
+          td Coinbase, 16 transacciones por bloque, firmas RSA, Merkle Root, PoW con Merkle, hash acumulado, tres peers con consenso, seudónimos, saldos, conversión USD → COP y rediseño visual.

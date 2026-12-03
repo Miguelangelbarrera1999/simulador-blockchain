@@ -1,0 +1,65 @@
+extends layout
+block content
+  .container-fluid
+    header.page-head
+      p.eyebrow Simulador
+      h1 #{__('Coinbase Transactions')}
+      p.page-lead Tres peers mantienen la misma cadena de 5 bloques. Edita un monto, un nombre o el nonce de cualquier bloque y observa cómo se rompe el encadenamiento, cómo diverge el consenso y cómo cambian los saldos.
+
+    .toolbar
+      label(for='exchangeRateInput') Tasa de cambio (USD → COP)
+      input#exchangeRateInput.form-control(type='number', value='500', min='1', step='1')
+      span#exchangeRateNote.text-muted (por defecto: $500 COP)
+
+    #initStatus.alert.alert-info Inicializando: generando claves RSA, firmando transacciones y minando los bloques…
+
+    - var peers = {1: 'A', 2: 'B', 3: 'C'}
+    - var zeros = '0'.repeat(128)
+    -
+      var txs = [
+        {value: '10.00', from: 'Emily', to: 'Jackson'},
+        {value: '5.00', from: 'Madison', to: 'Jackson'},
+        {value: '20.00', from: 'Lucas', to: 'Grace'},
+        {value: '2.00', from: 'Ryan', to: 'Sophia'},
+        {value: '1.00', from: 'Grace', to: 'Lucas'},
+        {value: '1.50', from: 'Jackson', to: 'Carter'},
+        {value: '3.00', from: 'Emily', to: 'Ryan'},
+        {value: '4.00', from: 'Madison', to: 'Alexander'},
+        {value: '5.00', from: 'Sophia', to: 'Riley'},
+        {value: '6.00', from: 'Lucas', to: 'Katherine'},
+        {value: '1.25', from: 'Grace', to: 'Ryan'},
+        {value: '2.75', from: 'Jackson', to: 'Lucas'},
+        {value: '3.50', from: 'Carter', to: 'Madison'},
+        {value: '1.80', from: 'Alexander', to: 'Grace'},
+        {value: '2.20', from: 'Riley', to: 'Sophia'},
+        {value: '1.95', from: 'Katherine', to: 'Emily'}
+      ]
+
+    each peer, chain in peers
+      h3.peer-title #{__('Peer')} #{peer}
+      .alert(id='peer' + chain + 'summary') Cargando estado del Peer...
+      .row.row-horizon
+        each n in [1, 2, 3, 4, 5]
+          - var block = {block: n, chain: chain, nonce: 0, coinbasevalue: '100.00', coinbaseto: (n === 5 ? 'Sophia' : 'Anders'), txs: txs, previous: (n === 1 ? zeros : '')}
+          .col-xs-12.block-col
+            include includes/coinbaseblock
+
+    h2.section-title Estado del consenso
+    #consensusStatus.consensus-grid
+
+    h2.section-title Resumen de saldos por peer
+    .table-responsive
+      table.table.table-bordered.table-striped
+        thead
+          tr
+            th Peer
+            th Usuario
+            th Saldo estimado
+        tbody#balanceTableBody
+
+    h2.section-title Registro de seudónimos
+    p.text-muted Correspondencia nombre real → seudónimo (vista de auditoría).
+    #pseudonymMapDisplay.mono-panel
+
+  script.
+    $(function () { setTimeout(initCoinbasePage, 50); });
